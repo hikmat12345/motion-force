@@ -42,15 +42,77 @@ export const TOOL_PRICING = {
   WATERMARK_REMOVE_USD: 0.345,
 };
 
+// ─── Render Credits (flat credit costs) ──────────────────────────────────────
+
+export const RENDER_CREDITS = {
+  STANDARD_RENDER: 10,      // Template render < 60s
+  LONG_RENDER: 50,          // Template render 1–5 min
+  AI_SCRIPT: 20,            // AI script generation
+  VIRAL_CLIP: 30,           // Per viral clip extracted
+  CAPTION_BAKE: 15,         // Caption bake-in per video
+  AVATAR_PER_MIN: 100,      // Avatar video per minute
+  BROLL_SCENE: 25,          // B-roll per scene
+  AI_THUMBNAIL: 15,         // AI thumbnail generation
+  FINANCE_RENDER: 20,       // Finance/chart data video
+};
+
 // ─── Plans ────────────────────────────────────────────────────────────────────
 
 export type PlanName = 'free' | 'creator' | 'pro' | 'agency';
 
-export const PLANS: Record<PlanName, { creditsMonthly: number; priceUsd: number; label: string }> = {
-  free:    { creditsMonthly: 50,    priceUsd: 0,   label: 'Free' },
-  creator: { creditsMonthly: 1000,  priceUsd: 19,  label: 'Creator' },
-  pro:     { creditsMonthly: 3500,  priceUsd: 49,  label: 'Pro' },
-  agency:  { creditsMonthly: 12000, priceUsd: 149, label: 'Agency' },
+export const PLANS: Record<
+  PlanName,
+  { creditsMonthly: number; priceUsd: number; label: string; unlimited?: boolean }
+> = {
+  free:    { creditsMonthly: 100,   priceUsd: 0,   label: 'Free' },
+  creator: { creditsMonthly: 1000,  priceUsd: 29,  label: 'Creator' },
+  pro:     { creditsMonthly: 5000,  priceUsd: 79,  label: 'Pro' },
+  agency:  { creditsMonthly: 999999, priceUsd: 199, label: 'Agency', unlimited: true },
+};
+
+export const PLAN_LIMITS: Record<
+  PlanName,
+  {
+    concurrentRenders: number;
+    maxResolution: string;
+    priorityQueue: boolean;
+    apiAccess: boolean;
+    whiteLabelOutput: boolean;
+    teamSeats: number;
+  }
+> = {
+  free: {
+    concurrentRenders: 1,
+    maxResolution: '1080p',
+    priorityQueue: false,
+    apiAccess: false,
+    whiteLabelOutput: false,
+    teamSeats: 1,
+  },
+  creator: {
+    concurrentRenders: 3,
+    maxResolution: '1080p',
+    priorityQueue: false,
+    apiAccess: false,
+    whiteLabelOutput: false,
+    teamSeats: 1,
+  },
+  pro: {
+    concurrentRenders: 10,
+    maxResolution: '4K',
+    priorityQueue: true,
+    apiAccess: false,
+    whiteLabelOutput: true,
+    teamSeats: 3,
+  },
+  agency: {
+    concurrentRenders: 50,
+    maxResolution: '4K',
+    priorityQueue: true,
+    apiAccess: true,
+    whiteLabelOutput: true,
+    teamSeats: 10,
+  },
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
